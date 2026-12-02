@@ -90,16 +90,24 @@ function App() {
   }, [user?.id]);
 
   async function signUp() {
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
+    if (!email || !password) {
+      setAuthMessage("Enter an email and password.");
+      return;
+    }
+
+    const { data, error } = await supabase.auth.signUp({
+      email: email,
+      password: password,
     });
 
-    setAuthMessage(
-      error
-        ? error.message
-        : "Account created! Check your email if confirmation is required.",
-    );
+    if (error) {
+      setAuthMessage(error.message);
+    } else if (data.session) {
+      setAuthMessage("Account created successfully!");
+      setShowLogin(false);
+    } else {
+      setAuthMessage("Account created! Check your email to verify it.");
+    }
   }
 
   async function logIn() {
@@ -308,7 +316,9 @@ function App() {
                       <h3>Available Times</h3>
 
                       <ShowtimeSelection
+                        key={`${selectedMovie.movieid}-${selectedFormat}`}
                         movie={selectedMovie}
+                        format={selectedFormat}
                         onSelectTime={(showtime) => {
                           if (!user) {
                             setAuthMessage(
@@ -323,7 +333,8 @@ function App() {
                               movie: selectedMovie,
                               time: showtime.time,
                               showtimeid: showtime.showtimeid,
-                              format: selectedFormat,
+                              format: showtime.theater?.format ?? selectedFormat,
+                              theaterName: showtime.theater?.theatername,
                             },
                           });
                         }}

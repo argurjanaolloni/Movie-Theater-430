@@ -18,6 +18,8 @@ function Checkout() {
   const time = state?.time;
   const selectedSeats = state?.selectedSeats ?? [];
   const showtimeid = state?.showtimeid;
+  const format = state?.format ?? "Standard";
+  const theaterName = state?.theaterName;
 
   // use price from seatselection.jsx pg
   const totalPrice = Number(state?.totalPrice ?? 0);
@@ -111,6 +113,16 @@ function Checkout() {
               <dt>Showtime</dt>
               <dd>{time}</dd>
             </div>
+            <div>
+              <dt>Format</dt>
+              <dd>{format}</dd>
+            </div>
+            {theaterName && (
+              <div>
+                <dt>Theater</dt>
+                <dd>{theaterName}</dd>
+              </div>
+            )}
 
             <div>
               <dt>Seats</dt>
@@ -162,7 +174,7 @@ function Checkout() {
             <button
               className="checkout-button"
               onClick={() =>
-                navigate("/seats", { state: { movie, time, showtimeid } })
+                navigate("/seats", { state: { movie, time, showtimeid, format, theaterName } })
               }
             >
               Choose Different Seats
@@ -202,9 +214,20 @@ function Checkout() {
 
             {foods.map((item) => (
               <div className="food-item" key={item.id}>
-                <div>
-                  <h3>{item["food/beverage"]}</h3>
-                  <p>${Number(item.price).toFixed(2)}</p>
+                <div className="food-item-details">
+                  {item.image_url && (
+                    <img
+                      className="food-image"
+                      src={item.image_url}
+                      alt=""
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                    />
+                  )}
+                  <div className="food-item-label">
+                    <h3>{item["food/beverage"]}</h3>
+                    <p>${Number(item.price).toFixed(2)}</p>
+                  </div>
                 </div>
 
                 <div className="food-quantity">

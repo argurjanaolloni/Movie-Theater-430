@@ -12,6 +12,8 @@ function SeatSelection() {
   const movie = state?.movie;
   const time = state?.time;
   const showtimeid = state?.showtimeid;
+  const format = state?.format ?? "Standard";
+  const theaterName = state?.theaterName;
 
   useEffect(() => {
     if (!showtimeid) return;
@@ -76,7 +78,8 @@ function SeatSelection() {
         <p className="seat-eyebrow">STAR TEAM MOVIES</p>
         <h1>Select Your Seats</h1>
         <p>
-          {movie.name} • {time}
+          {movie.name} • {time} • {format}
+          {theaterName && ` • ${theaterName}`}
         </p>
       </header>
 
@@ -129,6 +132,10 @@ function SeatSelection() {
               <dt>Showtime</dt>
               <dd>{time}</dd>
             </div>
+            <div>
+              <dt>Format</dt>
+              <dd>{format}</dd>
+            </div>
 
             <div>
               <dt>Seats</dt>
@@ -159,6 +166,8 @@ function SeatSelection() {
                   movie,
                   time,
                   showtimeid,
+                  format,
+                  theaterName,
                   selectedSeats,
                   selectedTickets,
                   totalPrice,
