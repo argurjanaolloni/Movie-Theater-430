@@ -8,9 +8,11 @@ import { Routes, Route, useNavigate } from "react-router-dom";
 import SeatSelection from "./components/SeatSelection.jsx";
 import Checkout from "./components/Checkout.jsx";
 import RegisterModal from "./components/RegisterModal.jsx";
+import MyTickets from "./components/MyTickets.jsx";
 
 function App() {
   const [user, setUser] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authMessage, setAuthMessage] = useState("");
@@ -60,6 +62,7 @@ function App() {
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
       setUser(data.user);
+      setAuthChecked(true);
     });
 
     const {
@@ -198,6 +201,9 @@ function App() {
                 {user ? (
                   <>
                     <span>{user.email}</span>
+                    <button onClick={() => navigate("/my-tickets")}>
+                      My Tickets
+                    </button>
                     <button onClick={logOut}>Log Out</button>
                   </>
                 ) : (
@@ -393,6 +399,10 @@ function App() {
 
       <Route path="/seats" element={<SeatSelection />} />
       <Route path="/Checkout" element={<Checkout />} />
+      <Route
+        path="/my-tickets"
+        element={<MyTickets user={user} authChecked={authChecked} />}
+      />
     </Routes>
   );
 }

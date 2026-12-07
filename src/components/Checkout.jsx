@@ -49,9 +49,8 @@ function Checkout() {
       p_seats: selectedSeats,
     });
 
-    setSaving(false);
-
     if (error) {
+      setSaving(false);
       if (error.message.includes("seat_taken")) {
         setErrorMessage(
           "Sorry, one or more of your seats was just taken. Please pick again.",
@@ -63,6 +62,35 @@ function Checkout() {
       return;
     }
 
+    // Save the purchase to the user's account so it shows up in "My Tickets".
+    const foodItems = foods
+      .filter((item) => foodCart[item.id] > 0)
+      .map((item) => ({
+        name: item["food/beverage"],
+        quantity: foodCart[item.id],
+        price: Number(item.price),
+      }));
+
+    const { error: bookingError } = await supabase.from("bookings").insert({
+      showtimeid,
+      movie_name: movie.name,
+      poster: movie.poster,
+      show_time: time,
+      format,
+      theater_name: theaterName ?? null,
+      seats: selectedSeats,
+      ticket_total: totalPrice,
+      food_items: foodItems,
+      food_total: foodTotal,
+      total: finalTotal,
+    });
+
+    if (bookingError) {
+      // Seats are already reserved, so still confirm, but log the problem.
+      console.log("Could not save booking history:", bookingError.message);
+    }
+
+    setSaving(false);
     setConfirmed(true);
   }
 
@@ -183,9 +211,14 @@ function Checkout() {
         )}
 
         {confirmed ? (
-          <Link className="checkout-button" to="/">
-            Back to Movies
-          </Link>
+          <>
+            <Link className="checkout-button" to="/my-tickets">
+              View My Tickets
+            </Link>
+            <Link className="checkout-button secondary" to="/">
+              Back to Movies
+            </Link>
+          </>
         ) : (
           !errorMessage && (
             <button
