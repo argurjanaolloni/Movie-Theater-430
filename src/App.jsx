@@ -9,6 +9,7 @@ import SeatSelection from "./components/SeatSelection.jsx";
 import Checkout from "./components/Checkout.jsx";
 import RegisterModal from "./components/RegisterModal.jsx";
 import MyTickets from "./components/MyTickets.jsx";
+import MovieReviews, { Stars } from "./components/MovieReviews.jsx";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -30,6 +31,33 @@ function App() {
 
   const [foods, setFoods] = useState([]);
   const [snackCart, setSnackCart] = useState([]);
+
+  const [reviewMovie, setReviewMovie] = useState(null);
+  const [reviewStats, setReviewStats] = useState({});
+
+  // Average score and review count for every movie, for the movie cards.
+  async function fetchReviewStats() {
+    const { data, error } = await supabase
+      .from("reviews")
+      .select("movie_id, score");
+
+    if (error) {
+      console.error(error.message);
+      return;
+    }
+
+    const stats = {};
+    (data ?? []).forEach(({ movie_id, score }) => {
+      stats[movie_id] ??= { total: 0, count: 0 };
+      stats[movie_id].total += score;
+      stats[movie_id].count += 1;
+    });
+    setReviewStats(stats);
+  }
+
+  useEffect(() => {
+    fetchReviewStats();
+  }, []);
 
   useEffect(() => {
     async function fetchMovies() {
@@ -271,6 +299,32 @@ function App() {
                     <h3>{movie.name}</h3>
                     <p>{movie.genre}</p>
 
+                    <button
+                      type="button"
+                      className="card-rating"
+                      onClick={() => setReviewMovie(movie)}
+                    >
+                      {reviewStats[movie.movieid] ? (
+                        <>
+                          <Stars
+                            score={
+                              reviewStats[movie.movieid].total /
+                              reviewStats[movie.movieid].count
+                            }
+                          />
+                          <span>
+                            {(
+                              reviewStats[movie.movieid].total /
+                              reviewStats[movie.movieid].count
+                            ).toFixed(1)}{" "}
+                            ({reviewStats[movie.movieid].count})
+                          </span>
+                        </>
+                      ) : (
+                        <span>No reviews yet</span>
+                      )}
+                    </button>
+
                     <button onClick={() => setSelectedMovie(movie)}>
                       {selectedMovie?.id === movie.movieid
                         ? "Selected"
@@ -299,6 +353,14 @@ function App() {
                     <div className="selection-details">
                       <h2>{selectedMovie.name}</h2>
                       <p>{selectedMovie.genre}</p>
+
+                      <button
+                        type="button"
+                        className="panel-reviews-button"
+                        onClick={() => setReviewMovie(selectedMovie)}
+                      >
+                        ★ Read & Write Reviews
+                      </button>
 
                       <hr />
 
@@ -361,6 +423,22 @@ function App() {
                 </div>
               )}
             </main>
+
+            {reviewMovie && (
+              <MovieReviews
+                movie={reviewMovie}
+                user={user}
+                role={role}
+                onClose={() => setReviewMovie(null)}
+                onLogin={() => {
+                  setReviewMovie(null);
+                  setAuthMessage("Log in to write a review.");
+                  setShowLogin(true);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                onReviewsChanged={fetchReviewStats}
+              />
+            )}
 
             {role === "employee" && (
               <section className="feature-panel" id="employee">

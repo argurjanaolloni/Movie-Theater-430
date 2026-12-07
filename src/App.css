@@ -1384,6 +1384,351 @@ main.my-tickets-page {
   }
 }
 
+/* ---------- Reviews ---------- */
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  line-height: 1;
+}
+
+.stars .star {
+  color: #4a3a44;
+}
+
+.stars .star.filled {
+  color: #ffc24b;
+}
+
+.stars.small {
+  font-size: 14px;
+}
+
+.stars.large {
+  font-size: 22px;
+}
+
+/* Rating line on each movie card */
+.movie-card .card-rating,
+.movie-card .card-rating:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  min-height: 0;
+  margin: 0 0 12px;
+  padding: 2px 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cinema-muted);
+  text-align: left;
+}
+
+.movie-card .card-rating:hover span {
+  color: var(--cinema-accent);
+  text-decoration: underline;
+}
+
+/* Button in the showtime panel */
+.panel-reviews-button {
+  margin: 4px 0 8px;
+  padding: 8px 14px;
+  background: #351622;
+  border: 1px solid #94405a;
+  border-radius: 9px;
+  color: #ffdbe4;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.panel-reviews-button:hover {
+  background: var(--cinema-red);
+  border-color: var(--cinema-accent);
+}
+
+/* Reviews window */
+.reviews-modal {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: clamp(22px, 5vw, 34px);
+  background: var(--cinema-panel);
+  border: 1px solid var(--cinema-border);
+  border-top: 4px solid var(--cinema-red);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px #000a;
+  color: white;
+  text-align: left;
+  scrollbar-color: #744456 var(--cinema-panel);
+}
+
+.reviews-modal h2 {
+  margin: 2px 40px 16px 0;
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
+.reviews-modal .register-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--cinema-border);
+  border-radius: 9px;
+  color: var(--cinema-muted);
+  cursor: pointer;
+}
+
+.reviews-modal .register-close:hover {
+  background: #542336;
+  color: white;
+}
+
+.reviews-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.reviews-summary p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--cinema-muted);
+}
+
+.reviews-average {
+  font-size: 46px;
+  font-weight: bold;
+  line-height: 1;
+  color: #ffc24b;
+}
+
+.review-login-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: #171217;
+  border: 1px solid var(--cinema-border);
+  border-radius: 12px;
+}
+
+.review-login-prompt p {
+  margin: 0;
+  color: var(--cinema-muted);
+  font-size: 14px;
+}
+
+.review-primary,
+.review-secondary {
+  padding: 10px 18px;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.review-primary {
+  background: var(--cinema-red);
+  color: white;
+  border: none;
+}
+
+.review-primary:hover {
+  background: var(--cinema-hover);
+}
+
+.review-primary:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.review-secondary {
+  background: transparent;
+  color: #ffdbe4;
+  border: 1px solid #94405a;
+}
+
+.review-secondary:hover {
+  background: #542336;
+}
+
+.review-form {
+  padding: 18px;
+  margin-bottom: 20px;
+  background: #171217;
+  border: 1px solid var(--cinema-border);
+  border-radius: 12px;
+}
+
+.review-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--cinema-muted);
+}
+
+.star-picker {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.star-picker .star {
+  padding: 0 2px;
+  background: none;
+  border: none;
+  font-size: 32px;
+  line-height: 1;
+  color: #4a3a44;
+  cursor: pointer;
+  transition: transform .1s ease, color .1s ease;
+}
+
+.star-picker .star.filled {
+  color: #ffc24b;
+}
+
+.star-picker .star:hover {
+  transform: scale(1.15);
+}
+
+.review-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: var(--cinema-panel);
+  color: white;
+  border: 1px solid #66404f;
+  border-radius: 9px;
+  font: inherit;
+  resize: vertical;
+}
+
+.review-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.review-error {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #ff7777;
+}
+
+.reviews-sort {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.reviews-sort label {
+  font-size: 13px;
+  color: var(--cinema-muted);
+}
+
+.reviews-sort select {
+  padding: 6px 10px;
+  background: #171217;
+  color: white;
+  border: 1px solid #66404f;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.reviews-status {
+  color: var(--cinema-muted);
+}
+
+.review-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.review-item {
+  padding: 16px 0;
+  border-top: 1px solid var(--cinema-border);
+}
+
+.review-item.mine {
+  padding: 16px 12px;
+  margin: 0 -12px;
+  background: #2a1d25;
+  border-radius: 10px;
+}
+
+.review-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.review-meta strong {
+  overflow-wrap: anywhere;
+}
+
+.review-you {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: #3a2a34;
+  color: var(--cinema-muted);
+}
+
+.verified-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  background: #173a26;
+  border: 1px solid #2f7a4d;
+  color: #8fe3a5;
+}
+
+.review-score-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-date {
+  font-size: 12px;
+  color: var(--cinema-muted);
+}
+
+.review-body {
+  margin: 10px 0 0;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-delete {
+  margin-top: 8px !important;
+  font-size: 12px;
+}
+
 /* Taken seats: original look (kept after the crimson theme so it wins) */
 .seat-selection .seat.taken,
 .seat-selection .seat.taken:hover {
