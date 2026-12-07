@@ -50,7 +50,7 @@ main.seat-selection {
   font-size: clamp(28px, 5vw, 42px);
 }
 
-.seat-header > p:last-child {
+.seat-header>p:last-child {
   color: #bbbbbb;
 }
 
@@ -128,7 +128,7 @@ main.seat-selection {
   font-size: 13px;
 }
 
-.seat-legend > span {
+.seat-legend>span {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -195,7 +195,7 @@ main.seat-selection {
   margin: 0;
 }
 
-.booking-summary dl > div {
+.booking-summary dl>div {
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -241,7 +241,7 @@ main.checkout-page {
   font-size: clamp(28px, 5vw, 38px);
 }
 
-.confirmation-card > p {
+.confirmation-card>p {
   color: #bbbbbb;
 }
 
@@ -330,7 +330,7 @@ main.checkout-page {
   background: #b32424;
 }
 
-.feature-panel > div {
+.feature-panel>div {
   padding: 12px 0;
   border-bottom: 1px solid #333;
 }
@@ -602,13 +602,44 @@ body {
   padding: 22px clamp(20px, 5vw, 80px);
   flex-wrap: wrap;
 }
-.navbar h1 { color: var(--cinema-accent); font-size: clamp(22px, 2.5vw, 32px); letter-spacing: 1px; }
-.navbar a:hover { color: var(--cinema-accent); }
-.account-area { flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
-.account-area span { color: var(--cinema-muted); overflow-wrap: anywhere; }
 
-#movies { max-width: 1440px; margin: auto; padding: 30px clamp(16px, 3vw, 40px) 60px; gap: 26px; align-items: flex-start; }
-#movies .movie-list { flex: 1; min-width: 0; max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 22px; }
+.navbar h1 {
+  color: var(--cinema-accent);
+  font-size: clamp(22px, 2.5vw, 32px);
+  letter-spacing: 1px;
+}
+
+.navbar a:hover {
+  color: var(--cinema-accent);
+}
+
+.account-area {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.account-area span {
+  color: var(--cinema-muted);
+  overflow-wrap: anywhere;
+}
+
+#movies {
+  max-width: 1440px;
+  margin: auto;
+  padding: 30px clamp(16px, 3vw, 40px) 60px;
+  gap: 26px;
+  align-items: flex-start;
+}
+
+#movies .movie-list {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: 22px;
+}
+
 .movie-card {
   display: flex;
   flex-direction: column;
@@ -620,93 +651,372 @@ body {
   background: var(--cinema-panel);
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
-.movie-card:hover, .movie-card:focus-within { transform: translateY(-3px); border-color: #784052; box-shadow: 0 10px 24px #0005; }
-.movie-card img { display: block; border-radius: 9px; }
-.movie-card h3 { font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
-.movie-card p { color: var(--cinema-muted); }
-.movie-card button { margin-top: auto; width: 100%; min-height: 42px; }
-.movie-card button, .account-area button, .checkout-button:not(:disabled), .food-quantity button, .feature-panel button {
+
+.movie-card:hover,
+.movie-card:focus-within {
+  transform: translateY(-3px);
+  border-color: #784052;
+  box-shadow: 0 10px 24px #0005;
+}
+
+.movie-card img {
+  display: block;
+  border-radius: 9px;
+}
+
+.movie-card h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.movie-card p {
+  color: var(--cinema-muted);
+}
+
+.movie-card button {
+  margin-top: auto;
+  width: 100%;
+  min-height: 42px;
+}
+
+.movie-card button,
+.account-area button,
+.checkout-button:not(:disabled),
+.food-quantity button,
+.feature-panel button {
   background: var(--cinema-red);
   color: white;
   border-radius: 9px;
   transition: background .2s ease, box-shadow .2s ease;
 }
-.movie-card button:hover, .account-area button:hover, .checkout-button:not(:disabled):hover, .food-quantity button:not(:disabled):hover, .feature-panel button:hover { background: var(--cinema-hover); }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--cinema-accent); outline-offset: 3px; }
 
-.selection, .login-popup, .auditorium, .booking-summary, .food-popup, .feature-panel {
+.movie-card button:hover,
+.account-area button:hover,
+.checkout-button:not(:disabled):hover,
+.food-quantity button:not(:disabled):hover,
+.feature-panel button:hover {
+  background: var(--cinema-hover);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--cinema-accent);
+  outline-offset: 3px;
+}
+
+.selection,
+.login-popup,
+.auditorium,
+.booking-summary,
+.food-popup,
+.feature-panel {
   background: var(--cinema-panel);
   border: 1px solid var(--cinema-border);
   border-radius: 18px;
   box-shadow: 0 12px 38px #0003;
 }
-.selection { position: sticky; top: 20px; width: min(40%, 490px); padding: 24px; }
-.selection > h2 { padding-right: 32px; border-color: var(--cinema-border); }
-.selection-content { gap: 20px; }
-.selection-content img { width: 36%; max-width: 175px; border-radius: 10px; }
-.selection-details { min-width: 0; }
-.selection-details h2 { font-size: 24px; overflow-wrap: anywhere; }
-.selection-details p, .format-description { color: var(--cinema-muted); }
-.showtime-selection { display: flex; flex-wrap: wrap; gap: 8px; }
-.showtime-selection button { margin: 0; padding: 10px 14px; border-radius: 9px; border-color: #94405a; background: #351622; color: #ffdbe4; }
-.showtime-selection button:hover { background: var(--cinema-red); border-color: var(--cinema-accent); }
-.movie-format-select, .login-popup input { background: #171217; border-color: #66404f; border-radius: 9px; }
-.movie-format-select:hover { background: #251b23; border-color: var(--cinema-accent); }
-.login-popup { width: min(340px, calc(100vw - 32px)); padding: 24px; }
-.login-popup button:last-of-type { background: transparent; border: 1px solid #94405a; color: #ffdbe4; }
-.login-popup button:last-of-type:hover { background: #542336; }
 
-.seat-eyebrow, .summary-total dd, .checkout-error { color: var(--cinema-accent); }
-.seat-header { margin: 28px 0; }
-.seat-selection .seat-grid { grid-template-columns: repeat(4, minmax(0, 76px)); gap: 12px; }
-.seat-selection .seat { width: 100%; height: 58px; padding: 4px; background: #322a32; border-color: #97818d; font-size: 12px; line-height: 1.35; }
-.seat-selection .seat:not(:disabled):hover { border-color: var(--cinema-accent); }
-.seat-selection .seat.selected, .legend-box.chosen { background: var(--cinema-red); border-color: var(--cinema-accent); }
-.seat-selection .seat.selected { box-shadow: 0 0 18px #ff406044; }
-.seat-selection .seat:disabled { background: #2b282d; border-color: #655d65; color: #b4aab3; opacity: 1; }
-.seat-selection .seat:disabled:hover { border-color: #655d65; }
-.legend-box.available { background: #322a32; border-color: #97818d; }
-.legend-box.taken { background: #2b282d; border-color: #655d65; opacity: 1; }
-.theater-screen { border-color: #ffdbe5; background: linear-gradient(#db506733, transparent); box-shadow: 0 -8px 22px #ff426b22; }
-.booking-summary dt, .seat-legend { color: var(--cinema-muted); }
-.booking-summary .summary-total { border-color: #775062; }
-main.checkout-page { max-width: 680px; padding-top: 36px; }
-.checkout-page .booking-summary { border-top: 4px solid var(--cinema-red); }
-.confirmation-card .booking-summary .checkout-button { background: transparent; border: 1px solid #99455d; }
-.confirmation-card .booking-summary .checkout-button:hover { background: #512334; }
+.selection {
+  position: sticky;
+  top: 20px;
+  width: min(40%, 490px);
+  padding: 24px;
+}
 
-.food-overlay { background: #080609bb; backdrop-filter: blur(6px); }
-.food-popup { max-width: 600px; max-height: 88vh; padding: clamp(18px, 4vw, 30px); scrollbar-color: #744456 var(--cinema-panel); }
-.food-item { border-color: var(--cinema-border); }
-.food-item h3 { font-size: 16px; }
-.food-item p { color: var(--cinema-muted); }
-.food-quantity { flex-shrink: 0; gap: 10px; }
-.food-quantity button { min-width: 38px; min-height: 38px; }
-.food-quantity span { min-width: 20px; text-align: center; font-variant-numeric: tabular-nums; }
-.skip-food { color: var(--cinema-muted); padding: 10px; }
-.skip-food:hover { color: var(--cinema-accent); }
+.selection>h2 {
+  padding-right: 32px;
+  border-color: var(--cinema-border);
+}
+
+.selection-content {
+  gap: 20px;
+}
+
+.selection-content img {
+  width: 36%;
+  max-width: 175px;
+  border-radius: 10px;
+}
+
+.selection-details {
+  min-width: 0;
+}
+
+.selection-details h2 {
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+.selection-details p,
+.format-description {
+  color: var(--cinema-muted);
+}
+
+.showtime-selection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.showtime-selection button {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border-color: #94405a;
+  background: #351622;
+  color: #ffdbe4;
+}
+
+.showtime-selection button:hover {
+  background: var(--cinema-red);
+  border-color: var(--cinema-accent);
+}
+
+.movie-format-select,
+.login-popup input {
+  background: #171217;
+  border-color: #66404f;
+  border-radius: 9px;
+}
+
+.movie-format-select:hover {
+  background: #251b23;
+  border-color: var(--cinema-accent);
+}
+
+.login-popup {
+  width: min(340px, calc(100vw - 32px));
+  padding: 24px;
+}
+
+.seat-eyebrow,
+.summary-total dd,
+.checkout-error {
+  color: var(--cinema-accent);
+}
+
+.seat-header {
+  margin: 28px 0;
+}
+
+.seat-selection .seat-grid {
+  grid-template-columns: repeat(4, minmax(0, 76px));
+  gap: 12px;
+}
+
+.seat-selection .seat {
+  width: 100%;
+  height: 58px;
+  padding: 4px;
+  background: #322a32;
+  border-color: #97818d;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.seat-selection .seat:not(:disabled):hover {
+  border-color: var(--cinema-accent);
+}
+
+.seat-selection .seat.selected,
+.legend-box.chosen {
+  background: var(--cinema-red);
+  border-color: var(--cinema-accent);
+}
+
+.seat-selection .seat.selected {
+  box-shadow: 0 0 18px #ff406044;
+}
+
+.seat-selection .seat:disabled {
+  background: #2b282d;
+  border-color: #655d65;
+  color: #b4aab3;
+  opacity: 1;
+}
+
+.seat-selection .seat:disabled:hover {
+  border-color: #655d65;
+}
+
+.legend-box.available {
+  background: #322a32;
+  border-color: #97818d;
+}
+
+.legend-box.taken {
+  background: #2b282d;
+  border-color: #655d65;
+  opacity: 1;
+}
+
+.theater-screen {
+  border-color: #ffdbe5;
+  background: linear-gradient(#db506733, transparent);
+  box-shadow: 0 -8px 22px #ff426b22;
+}
+
+.booking-summary dt,
+.seat-legend {
+  color: var(--cinema-muted);
+}
+
+.booking-summary .summary-total {
+  border-color: #775062;
+}
+
+main.checkout-page {
+  max-width: 680px;
+  padding-top: 36px;
+}
+
+.checkout-page .booking-summary {
+  border-top: 4px solid var(--cinema-red);
+}
+
+.confirmation-card .booking-summary .checkout-button {
+  background: transparent;
+  border: 1px solid #99455d;
+}
+
+.confirmation-card .booking-summary .checkout-button:hover {
+  background: #512334;
+}
+
+.food-overlay {
+  background: #080609bb;
+  backdrop-filter: blur(6px);
+}
+
+.food-popup {
+  max-width: 600px;
+  max-height: 88vh;
+  padding: clamp(18px, 4vw, 30px);
+  scrollbar-color: #744456 var(--cinema-panel);
+}
+
+.food-item {
+  border-color: var(--cinema-border);
+}
+
+.food-item h3 {
+  font-size: 16px;
+}
+
+.food-item p {
+  color: var(--cinema-muted);
+}
+
+.food-quantity {
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.food-quantity button {
+  min-width: 38px;
+  min-height: 38px;
+}
+
+.food-quantity span {
+  min-width: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-food {
+  color: var(--cinema-muted);
+  padding: 10px;
+}
+
+.skip-food:hover {
+  color: var(--cinema-accent);
+}
 
 @media (max-width: 950px) {
-  #movies { flex-direction: column; }
-  #movies .movie-list { width: 100%; }
-  .selection { position: relative; top: auto; width: 100%; order: -1; }
+  #movies {
+    flex-direction: column;
+  }
+
+  #movies .movie-list {
+    width: 100%;
+  }
+
+  .selection {
+    position: relative;
+    top: auto;
+    width: 100%;
+    order: -1;
+  }
 }
+
 @media (max-width: 600px) {
-  .navbar { gap: 12px; }
-  .account-area { margin-left: 0; width: 100%; justify-content: flex-start; }
-  .login-popup { right: auto; left: 0; }
-  #movies .movie-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .movie-card { padding: 9px; }
-  .movie-card h3 { font-size: 15px; }
-  .selection-content img { width: 120px; }
-  .selection-content, .selection-details { width: 100%; }
-  .seat-selection .seat-grid { gap: 8px; }
-  .seat-selection .seat { font-size: 11px; }
-  .food-item h3 { font-size: 14px; }
+  .navbar {
+    gap: 12px;
+  }
+
+  .account-area {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .login-popup {
+    right: auto;
+    left: 0;
+  }
+
+  #movies .movie-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .movie-card {
+    padding: 9px;
+  }
+
+  .movie-card h3 {
+    font-size: 15px;
+  }
+
+  .selection-content img {
+    width: 120px;
+  }
+
+  .selection-content,
+  .selection-details {
+    width: 100%;
+  }
+
+  .seat-selection .seat-grid {
+    gap: 8px;
+  }
+
+  .seat-selection .seat {
+    font-size: 11px;
+  }
+
+  .food-item h3 {
+    font-size: 14px;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .movie-card, .movie-card button, .account-area button, .checkout-button, .food-quantity button { transition: none; }
-  .movie-card:hover, .movie-card:focus-within { transform: none; }
+
+  .movie-card,
+  .movie-card button,
+  .account-area button,
+  .checkout-button,
+  .food-quantity button {
+    transition: none;
+  }
+
+  .movie-card:hover,
+  .movie-card:focus-within {
+    transform: none;
+  }
 }
 
 /* Snack photos from the F&B menu */
@@ -718,7 +1028,9 @@ main.checkout-page { max-width: 680px; padding-top: 36px; }
   gap: 14px;
 }
 
-.food-item-label { min-width: 0; }
+.food-item-label {
+  min-width: 0;
+}
 
 .food-image {
   display: block;
@@ -732,7 +1044,176 @@ main.checkout-page { max-width: 680px; padding-top: 36px; }
 }
 
 @media (max-width: 600px) {
-  .food-item-details { gap: 9px; }
-  .food-image { width: 56px; height: 56px; flex-basis: 56px; }
-  .food-quantity { gap: 6px; }
+  .food-item-details {
+    gap: 9px;
+  }
+
+  .food-image {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+  }
+
+  .food-quantity {
+    gap: 6px;
+  }
+}
+
+/* Login popup -> register link */
+.login-register-prompt {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cinema-border);
+  font-size: 13px;
+  color: var(--cinema-muted);
+  text-align: center;
+}
+
+.link-button,
+.account-area .link-button,
+.login-popup .link-button {
+  display: inline;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--cinema-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link-button:hover,
+.account-area .link-button:hover,
+.login-popup .link-button:hover {
+  background: none;
+  color: #ffdbe4;
+}
+
+/* Register window */
+.register-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #080609bb;
+  backdrop-filter: blur(6px);
+}
+
+.register-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: clamp(22px, 5vw, 34px);
+  background: var(--cinema-panel);
+  border: 1px solid var(--cinema-border);
+  border-top: 4px solid var(--cinema-red);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px #000a;
+  color: white;
+  text-align: left;
+}
+
+.register-modal h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  color: var(--cinema-accent);
+}
+
+.register-subtitle {
+  margin: 0 0 22px;
+  color: var(--cinema-muted);
+  font-size: 14px;
+}
+
+.register-modal label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--cinema-muted);
+}
+
+.register-modal input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-bottom: 16px;
+  background: #171217;
+  color: white;
+  border: 1px solid #66404f;
+  border-radius: 9px;
+}
+
+.register-modal input:hover {
+  border-color: var(--cinema-accent);
+}
+
+.account-area .register-submit {
+  width: 100%;
+  margin-top: 6px;
+  min-height: 46px;
+  font-weight: 600;
+}
+
+.account-area .register-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.account-area .register-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--cinema-border);
+  color: var(--cinema-muted);
+}
+
+.account-area .register-close:hover {
+  background: #542336;
+  color: white;
+}
+
+.register-message {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: #ff7777;
+  overflow-wrap: anywhere;
+}
+
+.register-message.success {
+  color: #8fe3a5;
+}
+
+.register-switch {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--cinema-muted);
+}
+
+/* Taken seats: original look (kept after the crimson theme so it wins) */
+.seat-selection .seat.taken,
+.seat-selection .seat.taken:hover {
+  background: #111111;
+  color: #444444;
+  border-color: #2a2a2a;
+}
+
+.legend-box.taken {
+  background: #111111;
+  border-color: #2a2a2a;
 }

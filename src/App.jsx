@@ -7,6 +7,7 @@ import ShowtimeSelection from "./components/ShowtimeSelection.jsx";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import SeatSelection from "./components/SeatSelection.jsx";
 import Checkout from "./components/Checkout.jsx";
+import RegisterModal from "./components/RegisterModal.jsx";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -16,6 +17,7 @@ function App() {
   const [role, setRole] = useState("customer");
 
   const [showLogin, setShowLogin] = useState(false);
+  const [showRegister, setShowRegister] = useState(false);
 
   const navigate = useNavigate();
   const [selectedMovie, setSelectedMovie] = useState(null);
@@ -88,27 +90,6 @@ function App() {
 
     getRole();
   }, [user?.id]);
-
-  async function signUp() {
-    if (!email || !password) {
-      setAuthMessage("Enter an email and password.");
-      return;
-    }
-
-    const { data, error } = await supabase.auth.signUp({
-      email: email,
-      password: password,
-    });
-
-    if (error) {
-      setAuthMessage(error.message);
-    } else if (data.session) {
-      setAuthMessage("Account created successfully!");
-      setShowLogin(false);
-    } else {
-      setAuthMessage("Account created! Check your email to verify it.");
-    }
-  }
 
   async function logIn() {
     const { error } = await supabase.auth.signInWithPassword({
@@ -221,7 +202,7 @@ function App() {
                   </>
                 ) : (
                   <button onClick={() => setShowLogin(!showLogin)}>
-                    Log In / Sign Up
+                    Log In
                   </button>
                 )}
 
@@ -244,10 +225,34 @@ function App() {
                     />
 
                     <button onClick={logIn}>Log In</button>
-                    <button onClick={signUp}>Sign Up</button>
 
-                    <p>{authMessage}</p>
+                    {authMessage && <p>{authMessage}</p>}
+
+                    <div className="login-register-prompt">
+                      New to Star Team Movies?{" "}
+                      <button
+                        type="button"
+                        className="link-button"
+                        onClick={() => {
+                          setShowLogin(false);
+                          setAuthMessage("");
+                          setShowRegister(true);
+                        }}
+                      >
+                        Create an account
+                      </button>
+                    </div>
                   </div>
+                )}
+
+                {showRegister && !user && (
+                  <RegisterModal
+                    onClose={() => setShowRegister(false)}
+                    onSwitchToLogin={() => {
+                      setShowRegister(false);
+                      setShowLogin(true);
+                    }}
+                  />
                 )}
               </div>
             </header>
